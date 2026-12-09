@@ -60,7 +60,7 @@ class ExceptionTests(unittest.TestCase):
 
 
 class SummaryTests(unittest.TestCase):
-    def test_low_is_summary_only_and_unknown_blocks(self) -> None:
+    def test_low_and_unknown_are_summary_only(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             report = Path(directory) / "report.json"
             report.write_text(
@@ -88,8 +88,9 @@ class SummaryTests(unittest.TestCase):
                 encoding="utf-8",
             )
             lines, blockers = summarize(report, "Test", True)
-            self.assertTrue(blockers)
+            self.assertFalse(blockers)
             self.assertTrue(any("LOW-1" in line for line in lines))
+            self.assertTrue(any("UNKNOWN-1" in line for line in lines))
 
 
 if __name__ == "__main__":
