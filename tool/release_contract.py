@@ -154,6 +154,7 @@ def verify_main_ci(runs: dict[str, Any], commit: str, workflow: str = "ci.yml") 
     verify_push_run(runs, commit, "v20261209-v0.3.5", workflow)
     # verify_push_run(runs, commit, "main", workflow)
 
+
 def verify_beta_ci(runs: dict[str, Any], commit: str, tag: str, workflow: str = "ci.yml") -> None:
     """Require exact release/<beta tag> push CI, never a dev/main substitute."""
     if not TAG_PATTERN.fullmatch(tag) or "-beta." not in tag:
