@@ -17,7 +17,7 @@ class MainCiContractTests(unittest.TestCase):
         self.run = {
             "path": ".github/workflows/ci.yml",
             "head_sha": self.commit,
-            "head_branch": "main",
+            "head_branch": "v20261209-v0.3.5",
             "event": "push",
             "status": "completed",
             "conclusion": "success",
@@ -81,7 +81,7 @@ class MainCiContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "runs.json"
             for branch, command in (
-                ("main", ["verify-main-ci"]),
+                ("v20261209-v0.3.5", ["verify-main-ci"]),
                 (f"release/{tag}", ["verify-beta-ci", "--tag", tag]),
             ):
                 args = [
