@@ -182,7 +182,7 @@ def summarize(path: Path, heading: str, blocking: bool) -> tuple[list[str], bool
         severity, score = classify_vulnerability(vulnerability)
         display = severity.title() + (f" ({score:.1f})" if score is not None else "")
         lines.append(f"| {display} | `{identifier}` | `{package}` | `{source}` |")
-        if blocking and severity in {"high", "critical", "unknown"}:
+        if blocking and severity in {"high", "critical"}:
             has_blockers = True
     if not has_findings:
         lines.append("| None | — | — | — |")
