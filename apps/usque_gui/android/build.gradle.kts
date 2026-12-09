@@ -2,6 +2,7 @@ import com.android.build.api.variant.LibraryAndroidComponentsExtension
 
 allprojects {
     repositories {
+        maven(url = "https://maven-central.storage-download.googleapis.com/maven2/")
         google()
         mavenCentral()
     }
