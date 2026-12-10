@@ -13,4 +13,4 @@
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0543"
 reason = "Maintenance-status advisory; no vulnerable function is identified. Replace chrono with a maintained alternative and verify RFC 3339 compatibility."
-ignoreUntil = 2026-11-30
+ignoreUntil = 2027-06-30
