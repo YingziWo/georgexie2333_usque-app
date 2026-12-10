@@ -60,7 +60,7 @@ class ExceptionTests(unittest.TestCase):
 
 
 class SummaryTests(unittest.TestCase):
-    def test_low_is_summary_only_and_unknown_blocks(self) -> None:
+    def test_low_and_unknown_are_summary_only(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             report = Path(directory) / "report.json"
             report.write_text(
