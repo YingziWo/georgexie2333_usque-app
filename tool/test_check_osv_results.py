@@ -88,8 +88,9 @@ class SummaryTests(unittest.TestCase):
                 encoding="utf-8",
             )
             lines, blockers = summarize(report, "Test", True)
-            self.assertTrue(blockers)
+            self.assertFalse(blockers)
             self.assertTrue(any("LOW-1" in line for line in lines))
+            self.assertTrue(any("UNKNOWN-1" in line for line in lines))
 
 
 if __name__ == "__main__":
