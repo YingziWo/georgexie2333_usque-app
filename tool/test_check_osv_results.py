@@ -56,7 +56,7 @@ class ExceptionTests(unittest.TestCase):
         self.assertEqual([], validate_exceptions(config, today=date(2027, 6, 15)))
         errors = validate_exceptions(config, today=date(2027, 7, 1))
         self.assertEqual(1, len(errors))
-        self.assertIn("2026-11-30", errors[0])
+        self.assertIn("2027-06-30", errors[0])
 
 
 class SummaryTests(unittest.TestCase):
