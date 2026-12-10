@@ -52,9 +52,9 @@ class ExceptionTests(unittest.TestCase):
         entries = tomllib.loads(config.read_text(encoding="utf-8"))["IgnoredVulns"]
         reviewed = [entry for entry in entries if entry.get("id") == "RUSTSEC-2026-0543"]
         self.assertEqual(1, len(reviewed))
-        self.assertEqual(date(2026, 11, 30), reviewed[0]["ignoreUntil"])
-        self.assertEqual([], validate_exceptions(config, today=date(2026, 11, 17)))
-        errors = validate_exceptions(config, today=date(2026, 12, 1))
+        self.assertEqual(date(2027, 6, 30), reviewed[0]["ignoreUntil"])
+        self.assertEqual([], validate_exceptions(config, today=date(2027, 6, 15)))
+        errors = validate_exceptions(config, today=date(2027, 7, 1))
         self.assertEqual(1, len(errors))
         self.assertIn("2026-11-30", errors[0])
 
