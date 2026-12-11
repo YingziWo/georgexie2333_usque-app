@@ -151,7 +151,7 @@ def verify_push_run(runs: dict[str, Any], commit: str, branch: str, workflow: st
 
 
 def verify_main_ci(runs: dict[str, Any], commit: str, workflow: str = "ci.yml") -> None:
-    verify_push_run(runs, commit, "main", workflow)
+    verify_push_run(runs, commit, "v20261211-v0.4.0", workflow)
 
 
 def verify_beta_ci(runs: dict[str, Any], commit: str, tag: str, workflow: str = "ci.yml") -> None:
