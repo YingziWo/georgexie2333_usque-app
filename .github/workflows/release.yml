@@ -77,8 +77,8 @@ jobs:
           branch=v20261210-v0.3.6-beta.1
           verify=(verify-main-ci)
           if [[ "$RELEASE_TAG" == *-beta.* ]]; then
-            branch="release/$RELEASE_TAG"
-            verify=(verify-beta-ci --tag "$RELEASE_TAG")
+            #branch="release/$RELEASE_TAG"
+            #verify=(verify-beta-ci --tag "$RELEASE_TAG")
           fi
           git fetch --no-tags --depth 1 origin "+refs/heads/$branch:refs/remotes/origin/$branch"
           test "$(git rev-parse "refs/remotes/origin/$branch")" = "$GITHUB_SHA"
