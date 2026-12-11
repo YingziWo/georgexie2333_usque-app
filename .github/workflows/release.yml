@@ -73,7 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          branch=main
+          branch=v20261211-v0.4.0
           verify=(verify-main-ci)
           if [[ "$RELEASE_TAG" == *-beta.* ]]; then
             branch="release/$RELEASE_TAG"
